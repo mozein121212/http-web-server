@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTTP Server in C</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <nav aria-label="Main">
+      <a href="/" aria-current="page">Home</a>
+      <a href="/architecture.html">How it works</a>
+    </nav>
+
+    <h1>Multithreaded HTTP Server in C</h1>
+    <p>This server listens on port 8080 and responds to HTTP GET requests. It uses POSIX sockets and starts a separate thread for each accepted client, up to 128 active clients.</p>
+
+    <img src="/images/connections.png" width="720" height="270"
+         alt="A browser sends an HTTP request to the server, which reads a file from the public directory.">
+
+    <h2>Try it</h2>
+    <p>The button sends another GET request for <code>/style.css</code> and shows the status and size of the response.</p>
+    <button type="button" id="probe" hidden>Request the stylesheet</button>
+    <p id="result" role="status"></p>
+    <p><a href="/missing.html">Try a missing page (404)</a></p>
+  </main>
+</body>
+</html>

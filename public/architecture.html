@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How it works | HTTP Server in C</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <nav aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/architecture.html" aria-current="page">How it works</a>
+    </nav>
+
+    <h1>How the server works</h1>
+    <ol>
+      <li>The main thread calls <code>accept()</code> to get a socket for the client.</li>
+      <li>A worker reads the request. A GET request for <code>/</code> loads <code>public/index.html</code>.</li>
+      <li>The worker sends the HTTP headers and file, closes the socket, and frees the slot for another client.</li>
+    </ol>
+    <img src="/images/worker.png" width="720" height="270"
+         alt="One listening socket hands connections to three separate worker threads.">
+
+    <h2>Why use threads?</h2>
+    <p>A slow client can keep its worker busy. The main thread can still accept a connection from another client, and a different worker can serve it.</p>
+  </main>
+</body>
+</html>
